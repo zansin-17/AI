@@ -1,0 +1,23 @@
+(1) Put the results of your program into this file.
+
+0-th Test
+  Accuracy: 0.900
+1-th Test
+  Accuracy: 0.980
+2-th Test
+  Accuracy: 0.900
+
+3-fold cross-validation result.
+Mean:    0.927
+Variant: 0.001
+
+
+
+
+
+(2) Add the result of the “algorithm assignment”to here and save the file to "report_10.pdf".
+(Instead of using summary_10.txt, you can use another type of file to finish the report).
+
+NNCを用いた笑顔の顔認識は、「笑顔」と「笑顔ではない」のtwo-class problemである。
+NNC(nearest neighbor clssifier)は、最もシンプルなパターン分類の最も単純な方法。データサイズが適切なら、誤差が小さい。しかしデータのサイズがおおきいと一つのパターンXに対して決定を下すのに時間がかかる。言い換えればNNCを得るのは簡単だが、使うのは難しい。
+YOLOやSSDはCNNを用いてより精度の高いパターン分類が可能。かつ実行速度も早い。そのため大きなデータを利用してパターン分類を行う場合などはNNCよりも優れている。

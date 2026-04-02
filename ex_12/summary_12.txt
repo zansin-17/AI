@@ -1,0 +1,85 @@
+# Explanation of modified points
+TODO1  write unipolar sigmoid function
+
+static double sigmoid(double x) {
+    return 1.0 / (1.0 + exp(-x));
+}
+ニューロンの活性化関数として実装
+Bipolar sigmoid functionもある
+
+TODO2  Calculate the inner product
+
+static double inner_product(double const* v1, double const* v2, size_t length)
+{
+  double result = 0.0;
+  for(size_t i = 0 ; i < length ; i++)
+    {
+      result += v1[i] * v2[i];
+    }
+  return result;
+}
+重み付き入力の合計を計算する
+
+TODO3  Calculate the error of the output layer
+
+mlp->output_errors[i] = diff * output * (1.0 - output);
+        error += (diff * diff) / 2.0;
+出力層の誤差を導出
+
+TODO4  Update weight based on backpropagation
+
+ for (size_t i = 0; i < neuron_count; i++) {
+        for (size_t j = 0; j < input_dimension; j++) {
+            // TODO:: 4. Update weight based on backpropagation.
+            weights[i][j] += learning_rate * errors[i] * inputs[j];
+        }
+
+        // Update the threshold.
+        weights[i][input_dimension] += learning_rate * errors[i] * -1.0;
+    }
+BP based learningの実装
+
+# Discussion on the results of your program.
+
+学習が進むにつれて、誤差が減少していくのが分かる。
+Error in the       0-th learning cycle = 2.834544
+Error in the   40000-th learning cycle = 2.013089
+Error in the  300000-th learning cycle = 0.401510
+
+学習後、4ビットパリティ問題の入力ベクトルを正確に分類している
+Results: input -> output (answer)
+0.00 0.00 0.00 0.00 -> 0.0086 ( 0.0000 )
+0.00 0.00 0.00 1.00 -> 0.9988 ( 1.0000 )
+
+
+# Add the answer for the algorithm assignment.
+
+1:Effective input
+for(i = 1 ; i <= n ; i++)
+{
+	u += wi * xi - θ
+}
+u is called the effective input of the neuron.
+x is the inputs.
+w is the connection weights;
+θ is the threshold or bias.
+u contain the elements needed to determine the output.
+
+2:Desired output
+wnew = wold + c*(d - y)*x
+
+d and y are the desired output.
+control w by r = d - y.and  r approaches the goal.
+goal is desired result.
+
+3:Actual output
+Concepts contrasted with desired output.
+
+Actual output = desired output is perfect.
+
+4:Error signal
+
+Error signal bring actual output closer to desired output.
+calculate error signal of BP-based learning
+δzk = (dk - zk)(1 - zk^2)/2
+δyj = (Σδzk*wkj)(1 - yj^2)/2   [k = 1 ; k <= K ; k++]

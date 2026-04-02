@@ -1,0 +1,29 @@
+1) What kind of ontology is used in this project?
+
+Ontology Type
+
+
+2) Describe the method briefly based on your understanding.
+
+execute_command()　この関数でコマンドを呼び出す。
+find_student()　指定された名前に一致する学生を検索する。
+command_ask(),command_conf()で、学生のknowledge base に基づきload_slot_value_as_str()関数を使って値を取得
+
+
+3) Explain the meaning of the results obtained by running the completed program.
+
+指定されたコマンドが対応する学生情報を出力しているか、また指定した属性が一致しているかの出力。
+
+
+
+4) Add the algorithm assignment here.
+
+
+C1:"Sore throat" and "Has a fever" → "Probably catch cold"
+C2:"Probably catch cold" and "Has runny nose" and "Has a cough" → "Catch cold" -> Cold
+l1: "Probably catch cold" and "Has a high fever" and "Muscle aches" → "Is probably influenza"
+l2: "Is probably influenza" and "Joint pain" and "Feel the chills" → "Influenza" -> Influenza
+B1: "Probably catch cold" and "Has sputum" → "Is probably bronchitis"
+B2: "Is probably bronchitis" and "Has long period cough" → "Bronchitis" -> Bronchitis
+p1: "Is bronchitis" and "Has colored sputum" and "Has long period fever" → "Is probably pneumonia"
+P2: "Is probably pneumonia" and "Dyspnea" and "Fast pulse" → "Pneumonia" 

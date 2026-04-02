@@ -1,0 +1,63 @@
+1) What are the algorithms used in this project?
+
+Bubble sort algorithm
+
+pattern matching
+
+conflict resolution(LEX strategy)
+
+forward inference
+
+rand_XORShift 
+
+2) Describe the algorithms briefly based on your understanding.
+
+pattern matching ワーキングメモリにある事実に基づいて満たされるルールを特定する。
+conflict resolution(LEX strategy) LEX戦略を使用して、使われていないルールを優先する。次に最新の事実に基づくルールを選択。その後条件が多いルールを選択。それでだめならランダムに
+rand_XORShift 上を解決するための’それでだめならランダムに’のためのアルゴリズム
+Bubble sort 昇順や降順に並べ替える。実装が楽なアルゴリズム。安定している
+forward inference 作業記憶を知識ベースのルールに適用し、新しい事実を導く。RAC(Recognition-action cycle)
+
+3) Explain the meaning of the results obtained by running the completed program.
+
+1 
+Target: <input>
+Observations: <features>
+
+2 pattern match
+Conflict set:
+<identify rules>
+
+
+3 use conflict resoluttion
+Selected rule:
+<select rule>
+
+4 forward inference
+Current working memory:
+<update working memory>
+
+5 conclusion
+Conclusion: <target> <conclusion>
+
+
+
+
+4) Add the algorithm assignment here
+
+
+cycles | conflict set | selected rule |  status of the working memory
+
+0                                     | f1 X has body hair.
+				      | f2 X has sharp teeth.
+				      | f3 X has sharp claws.
+				      | f4 X has a brown body.
+				      | f5 X medium sized body.
+
+1      | M1           |M1	      | f6 X is a mamal.
+       | M1 C2	      |C2	      | f7 X is a carnivore.
+2      | M1 C2 C4     |C4	      | f8 X X is a fox
+
+M1  condition is f1. add X is a mamal.
+C2 condition is f1, f2 and f3. add f7
+C4 C2 ,f4 and f5. add f8

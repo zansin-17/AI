@@ -1,0 +1,31 @@
+1) Summarize your answers for today's exercise.
+
+TODO 1:dfs_visit( g, vertex_states,g->vertex_starting_search);
+TODO 2:vertex_states[current_vertex] = VISITED;
+TODO 3: if (vertex_states[i] == UNVISITED && g->adjacent_matrix[current_vertex][i] != 0)
+TODO 4: s_queue_enqueue(g->vertex_starting_search);
+TODO 5: vertex_states[g->vertex_starting_search] = VISITED;
+TOFO 6: if (vertex_states[i] == UNVISITED && g->adjacent_matrix[current_vertex][i] != 0)
+
+2) Explain the meaning of the results obtained by running the completed program.
+
+The vertex you are at is displayed.
+
+
+3) Describe the breadth-first search algorithm using the same style as shown in the
+right figure in slide 25.
+
+INPUT BFS(graph):
+OUTPUT graph';
+Create a queue Q
+Mark start_vertex as visited
+Enqueue start_vertex into Q
+
+While Q is not empty:
+current_vertex = Dequeue(Q)
+Process current_vertex (e.g., print it)
+
+For each adjacent_vertex of current_vertex:
+If adjacent_vertex is unvisited:
+Mark adjacent_vertex as visited
+Enqueue adjacent_vertex into Q

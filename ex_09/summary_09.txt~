@@ -1,0 +1,34 @@
+1) Plot the results using “gnuplot”, and save the 3-D figure.
+
+The name file should be “plot.png”, and the coordinates are as follows:
+
+(X, Y, Z) = (v, r, b)
+
+From the figure, try to describe the relation between b and (v, r).
+
+
+
+
+
+
+
+
+
+
+2) Add the results for algorithm assignment here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

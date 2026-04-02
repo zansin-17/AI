@@ -1,0 +1,69 @@
+1) Put prog_08_1.pl here
+
+p(X, Y) :- q(X), r(Y).
+q(X) :- s(X).
+r(Y) :- t(Y).
+s(a).
+t(b).
+
+
+2) Results of prog_08_1.pl
+1 ?-[prog_08_01].
+true.
+
+2 ?- p(a,b).
+true.
+
+3) Put prog_08_2.pl here
+
+parent(sofu, otosan).
+parent(msofu, okasan).
+parent(otosan, miho).
+parent(otosan, taro).
+parent(otosan, jiro).
+
+
+parent(X, Y) :- married(Z, X), parent(Z, Y).
+
+married(otosan, okasan).
+married(msofu, msobo).
+married(sofu, sobo).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+
+
+
+4) Results of prog_08_2.pl
+3 ?-[prog_08_02].
+true.
+
+5 ?- parent(otosan, taro).
+[true .
+
+6 ?- ancestor(sofu, miho).
+[true .
+
+7 ?- parent(X,Y).
+X = sofu,
+Y = otosan .
+
+8 ?- parent(otosan, jim).
+[false .
+
+5) Add algorithm assignment here.
+
+L(X) :- C(X),B2(X),B3(X).
+B2(X),B3(X). are true.
+prove C(X)
+C(X) :- M1(X) , E(X).
+E(X) is true.
+prove M1(X)
+M1(X) ;- H(X).
+H(X) is true.
+so M1(X) is true
+and C(X) is true
+and L(X) is true.
+
+1 ?-L(a).
+true.

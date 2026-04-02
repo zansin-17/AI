@@ -1,0 +1,10 @@
+# Explanation of modified points (required)
+ユークリッド距離から最も近いニューロンをwinnerとして選ぶ。これをデータの中心になるまで繰り返す。
+
+# Discussion (if needed)
+
+
+# Comments (if needed)
+
+
+

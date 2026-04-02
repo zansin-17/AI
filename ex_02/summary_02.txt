@@ -1,0 +1,51 @@
+1) Summarize your answers for today's exercise.
+
+TODO 1:dfs_visit( g, vertex_states,g->vertex_starting_search);
+TODO 2:vertex_states[current_vertex] = VISITED;
+TODO 3: if (vertex_states[i] == UNVISITED && g->adjacent_matrix[current_vertex][i] != 0)
+TODO 4: s_queue_enqueue(g->vertex_starting_search);
+TODO 5: vertex_states[g->vertex_starting_search] = VISITED;
+TOFO 6: if (vertex_states[i] == UNVISITED && g->adjacent_matrix[current_vertex][i] != 0)
+
+2) Explain the meaning of the results obtained by running the completed program.
+
+The vertex you are at is displayed.
+
+
+3) Describe the breadth-first search algorithm using the same style as shown in the
+right figure in slide 25.
+
+INPUT adjacent_matrix[l][m] ,vertex_count , vertex_starting_search:
+OUTPUT vertex_state[vertex_count]';
+
+VertexState vertex_states[MAX_VERTEX_SIZE];
+    for (size_t i = 0; i < g->vertex_count; i++) {
+        vertex_states[i] = UNVISITED;
+    }
+
+    // Initialize the queue used for tracking the search process.
+    s_queue_init(NULL);
+
+    // TODO: 4. Set the argument to start BFS.
+    // Set start vertex to begin searching.
+    s_queue_enqueue(g->vertex_starting_search);
+
+    // TODO: 5. Set the state of the starting vertex to begin search.
+    // The starting vertex is in the queue and it state should be visited.
+    vertex_states[g->vertex_starting_search] = VISITED;
+
+    while (s_queue_is_empty() == false) {
+        size_t current_vertex = s_queue_dequeue();
+        printf("%zu ", current_vertex);
+
+        // Loop for child vertices.
+        for (size_t i = 0; i < g->vertex_count; i++) {
+            // TODO: 6. If the i-th vertex is not visited yet and the current vertex is connected to it, append it to the queue.
+            if (vertex_states[i] == UNVISITED && g->adjacent_matrix[current_vertex][i] != 0) {
+                vertex_states[i] = VISITED;
+                s_queue_enqueue(i);
+            }
+        }
+    }
+
+    putchar('\n');

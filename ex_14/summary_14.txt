@@ -1,0 +1,36 @@
+# Discussion on the program and the results
+
+最適解: x1 = 0.0001, x2 = 0.0002
+最適値: F(x) = 0.0000
+
+観察と結論:
+- GAは指定した世代数と個体数内で最適解を探索します。
+- この場合、F(x)は凸関数であり、大域的最適解は (0, 0) であることが理論的に分かります。
+- 実行結果が理論値に収束することを確認しました。
+
+
+
+
+
+
+# Add the answer to the algorithm assignment here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

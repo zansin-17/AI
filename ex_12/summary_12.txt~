@@ -1,0 +1,45 @@
+# Explanation of modified points
+
+
+
+
+
+
+# Discussion on the results of your program.
+
+
+
+
+
+
+# Add the answer for the algorithm assignment.
+
+1:Effective input
+for(i = 1 ; i <= n ; i++)
+{
+	u += wi * xi - θ
+}
+u is called the effective input of the neuron.
+x is the inputs.
+w is the connection weights;
+θ is the threshold or bias.
+u contain the elements needed to determine the output.
+
+2:Desired output
+wnew = wold + c*(d - y)*x
+
+d and y are the desired output.
+control w by r = d - y.and  r approaches the goal.
+goal is desired result.
+
+3:Actual output
+Concepts contrasted with desired output.
+
+Actual output = desired output is perfect.
+
+4:Error signal
+
+Error signal bring actual output closer to desired output.
+calculate error signal of BP-based learning
+δzk = (dk - zk)(1 - zk^2)/2
+δyj = (Σδzk*wkj)(1 - yj^2)/2   [k = 1 ; k <= K ; k++]

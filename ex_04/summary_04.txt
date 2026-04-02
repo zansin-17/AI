@@ -1,0 +1,32 @@
+1) What are the algorithms used in this project?
+
+BFS
+uniform cost search
+best-first search
+A* algorithm
+
+
+2) Describe the algorithms briefly based on your understanding.
+
+BFSは、一つのノードからつながっているノードをすべて探索することを繰り返す　つまりレベルごとに探索する。最短の経路をみつけられるが、重みが加わると、必ずそうとはかぎらない。
+
+Uniform cost search　は　BFSをベースに、コストの点で最適なルート選択が可能、最短ではない
+
+best-first search はヒューリスティックに基づき、ゴールに最短で向かうがコストは最適ではない
+
+A*はuniform cost search とbest-first searchのいいとこどり
+
+3) Explain the meaning of the results obtained by running the completed program.
+
+訪問したノードとその時点での累計のコストを算出している。最短の経路と最適なコストを通ったか、どうかが見て取れる。
+
+
+4) Add the algorithm assignment here:
+        openlist　　　　　　　　　　　　　closed list
+step 1  (0,0),4                      -
+step 2  {(0,1),5} {(1,0),8)}        (0,0),4 
+step 3  {(1,1),5} {(1,0),8}         (0,0),4 {(0,1),5}
+step 4  {(2,1),7} {(1,1),8}         (0,0),4 {(0,1),5}  {(1,1),5}
+step 5  {(2,1),7}                   (0,0),4 {(0,1),5}  {(1,1),5} {(2,1),7}
+step 6  {(2,2),10}                  (0,0),4 {(0,1),5}  {(1,1),5} {(2,1),7}
+step 7 (2,2) = target node
